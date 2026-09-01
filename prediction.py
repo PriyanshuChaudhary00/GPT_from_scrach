@@ -14,17 +14,17 @@ device = torch.device(
 
 model = GPT(vocab_size , n_emb , num_heads , block_size , num_layers)
 
-model.load_state_dict(torch.load('checkpoints/gpt_20000_epochs.pth', weights_only=True))
+model.load_state_dict(torch.load('checkpoints/gpt_50000_epochs.pth', weights_only=True))
 
 model = model.to(device)
 
 
-prompt = "We are accounted poor citizens the patricians good What authority"
-
+prompt = input("enter prompt:\t")
+print()
 output = generate_text(
     model,
     prompt,
-    max_new_tokens=20
+    max_new_tokens=50
 )
-
-print(output)
+print("Output:\t" , output)
+print()

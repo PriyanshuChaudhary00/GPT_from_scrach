@@ -11,7 +11,7 @@ num_layers = 6
 n_emb = 64
 block_size = 8
 batch_size = 16
-epochs = 20000
+epochs = 50000
 
 
 model = GPT(vocab_size , n_emb , num_heads , block_size , num_layers)
@@ -107,7 +107,7 @@ for step in range(epochs):
 
     optimizer.step()
 
-    if step % 500 == 0:
+    if step % 5000 == 0:
 
         losses = estimate_loss()
 
